@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Application</title>
+    <link rel="stylesheet" href="quiz.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #141659;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .quiz-container {
+            background: #fff;
+            padding: 20px 30px;
+            width: 400px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        button {
+            background: #03045E;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            width: 100%;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #023E8A;
+        }
+    </style>
+</head>
+<body>
+    <div class="waves">
+    <div class="wave blue"></div>
+    <div class="wave pink"></div>
+    <div class="wave light"></div>
+</div>
+
+
+<div class="quiz-container" id="quiz">
+    <h2 id="question">Question text</h2>
+    <ul>
+        <li>
+            <input type="radio" name="answer" id="a" class="answer">
+            <label for="a" id="a_text">Answer</label>
+        </li>
+        <li>
+            <input type="radio" name="answer" id="b" class="answer">
+            <label for="b" id="b_text">Answer</label>
+        </li>
+        <li>
+            <input type="radio" name="answer" id="c" class="answer">
+            <label for="c" id="c_text">Answer</label>
+        </li>
+        <li>
+            <input type="radio" name="answer" id="d" class="answer">
+            <label for="d" id="d_text">Answer</label>
+        </li>
+    </ul>
+    <button id="submit">Next</button>
+</div>
+
+<script>
+    const quizData = [
+        {
+            question: "Which language is used for web development?",
+            a: "Python",
+            b: "Java",
+            c: "HTML",
+            d: "C++",
+            correct: "c"
+        },
+        {
+            question: "Which is not a programming language?",
+            a: "HTML",
+            b: "Python",
+            c: "Java",
+            d: "C",
+            correct: "a"
+        },
+        {
+            question: "Which symbol is used for comments in JavaScript?",
+            a: "//",
+            b: "/* */",
+            c: "#",
+            d: "<!-- -->",
+            correct: "a"
+        }
+    ];
+
+    const quiz = document.getElementById("quiz");
+    const answerEls = document.querySelectorAll(".answer");
+    const questionEl = document.getElementById("question");
+    const a_text = document.getElementById("a_text");
+    const b_text = document.getElementById("b_text");
+    const c_text = document.getElementById("c_text");
+    const d_text = document.getElementById("d_text");
+    const submitBtn = document.getElementById("submit");
+
+    let currentQuiz = 0;
+    let score = 0;
+
+    loadQuiz();
+
+    function loadQuiz() {
+        deselectAnswers();
+        const currentQuizData = quizData[currentQuiz];
+        questionEl.innerText = currentQuizData.question;
+        a_text.innerText = currentQuizData.a;
+        b_text.innerText = currentQuizData.b;
+        c_text.innerText = currentQuizData.c;
+        d_text.innerText = currentQuizData.d;
+    }
+
+    function deselectAnswers() {
+        answerEls.forEach(answerEl => answerEl.checked = false);
+    }
+
+    function getSelected() {
+        let answer;
+        answerEls.forEach(answerEl => {
+            if (answerEl.checked) {
+                answer = answerEl.id;
+            }
+        });
+        return answer;
+    }
+
+    submitBtn.addEventListener("click", () => {
+        const answer = getSelected();
+
+        if (answer) {
+            if (answer === quizData[currentQuiz].correct) {
+                score++;
+            }
+
+            currentQuiz++;
+
+            if (currentQuiz < quizData.length) {
+                loadQuiz();
+            } else {
+                quiz.innerHTML = `
+                    <h2>You scored ${score} out of ${quizData.length}</h2>
+                    <button onclick="location.reload()">Restart Quiz</button>
+                `;
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
